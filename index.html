@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juwelen-Diebstahl im Louvre - FOCUS online</title>
+    <style>
+        :root {
+            --focus-red: #d50000;
+            --focus-blue: #003366;
+            --bg-light-gray: #f9f9f9;
+            --border-color: #ddd;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        header {
+            background: var(--focus-red);
+            color: #fff;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+        }
+
+        .logo { font-weight: bold; font-size: 28px; letter-spacing: -1px; margin-right: 30px; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .page-wrapper { margin-top: 80px; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 15px;
+        }
+
+        main { flex: 2; }
+        aside { flex: 1; min-width: 300px; }
+
+        .social-bookmarks { display: flex; gap: 10px; margin-bottom: 15px; }
+        .sb-icon {
+            width: 30px; height: 30px; border-radius: 50%; background: #eee;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: bold; color: #666;
+        }
+
+        .meta {
+            font-size: 13px; color: #666; margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color); padding-bottom: 5px;
+        }
+
+        h1 { font-size: 32px; line-height: 1.2; margin-bottom: 15px; }
+        .article-image { width: 100%; height: auto; margin-bottom: 20px; }
+        .lead { font-weight: bold; font-size: 18px; margin-bottom: 20px; }
+
+        /* Quiz-Bereich */
+        #quiz-wrapper {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .quiz-teaser-img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .teaser-headline { font-size: 24px; font-weight: bold; margin: 0 0 15px 0; color: #000; line-height: 1.2; }
+        
+        .teaser-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+        }
+
+        .teaser-subline { 
+            font-size: 15px; 
+            color: #333; 
+            max-width: 65%; 
+            line-height: 1.5;
+        }
+
+        .btn-focus {
+            background-color: var(--focus-red);
+            color: #fff; 
+            border: none; 
+            padding: 12px 50px;
+            font-weight: bold; 
+            cursor: pointer; 
+            border-radius: 3px;
+            font-size: 16px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .quiz-top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        .question-text { font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #000; }
+        .options-grid { display: grid; gap: 10px; margin-bottom: 20px; }
+        .option { 
+            background: #fff; 
+            border: 1px solid #ccc; 
+            padding: 15px; 
+            cursor: pointer; 
+        }
+        .option.correct { background: #d4edda !important; border-color: #28a745; color: #155724; }
+        .option.wrong { background: #f8d7da !important; border-color: #dc3545; color: #721c24; }
+        
+        .feedback-box { 
+            display: none; 
+            margin-top: 20px; 
+            padding: 20px; 
+            background: #fff; 
+            border: 1px solid #eee;
+        }
+
+        .ad-label { text-transform: uppercase; color: #999; font-size: 10px; margin-bottom: 10px; display: block; }
+        .sticky-ad { position: sticky; top: 90px; margin-bottom: 20px; }
+        .banner-img { width: 100%; height: auto; border: 1px solid #ccc; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">FOCUS</div>
+        <nav>
+            <ul>
+                <li>Politik</li><li>Finanzen</li><li>Wissen</li><li>Gesundheit</li><li>Sport</li><li>Panorama</li><li>Kultur</li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="page-wrapper">
+    <div class="container">
+        <main>
+            <div class="social-bookmarks">
+                <div class="sb-icon">f</div><div class="sb-icon">𝕏</div><div class="sb-icon">✉</div>
+            </div>
+            
+            <div class="meta">Von FOCUS-online-Redaktion | Mittwoch, 18.02.2026, 15:00 Uhr</div>
+            <h1>Vier weitere Verdächtige nach Juwelen-Diebstahl im Louvre festgenommen</h1>
+            
+            <img src="juwelen.jpg" alt="Kronjuwelen" class="article-image">
+
+            <p class="lead">Nach dem spektakulären Diebstahl der französischen Kronjuwelen im Louvre gibt es erste Geständnisse. Die Ermittlungen enthüllen ein dramatisches Sicherheitsversagen.</p>
+            
+            <p>Nach Angaben der Pariser Staatsanwaltschaft ist ein Anfang dieser Woche festgenommener Mann vermutlich das vierte Mitglied der Bande ist, die die französischen Kronjuwelen aus dem Louvre gestohlen hat.</p>
+
+            <p>Die jetzt Festgenommenen stammen laut Staatsanwaltschaft aus dem Großraum Paris. Die zuständige Staatsanwältin Laure Beccuau äußerte sich zunächst nicht zu den ihnen angelasteten Straftaten. Sie verwies in einer Erklärung darauf, dass die Beschuldigten bislang noch keinen Zugang zu den Unterlagen des Verfahrens gehabt hätten.</p>
+
+            <div id="quiz-wrapper">
+                <div id="quiz-teaser">
+                    <img src="Teaser1.jpg" alt="Kunstraub Quiz Teaser" class="quiz-teaser-img">
+                    <h2 class="teaser-headline">Spektakulärer Juwelen-Raub im Louvre – wie gut kennen Sie die größten Kunstdiebstähle der Geschichte?</h2>
+                    <div class="teaser-footer">
+                        <p class="teaser-subline">Testen Sie Ihr Wissen rund um Kronjuwelen, Museums-Sicherheit und legendäre Diebstähle im großen <strong>Kunstraub-Quiz</strong>!</p>
+                        <button class="btn-focus" onclick="startQuiz()">Quiz starten</button>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="hidden">
+                    <div class="quiz-top-nav">
+                        <div id="progress"></div>
+                        <div>Kunstraub-Quiz</div>
+                    </div>
+                    <div class="question-text" id="question"></div>
+                    <div class="options-grid" id="options"></div>
+                    
+                    <div id="feedback" class="feedback-box">
+                        <div id="feedback-title" style="font-weight: bold; font-size: 18px; margin-bottom: 10px;"></div>
+                        <p id="explanation" style="margin-bottom: 20px; color: #444;"></p>
+                        <button class="btn-focus" id="next-btn" onclick="nextStep()">Weiter</button>
+                    </div>
+                </div>
+
+                <div id="inline-ad" class="hidden" style="text-align:left; margin-top: 20px; background:#fff; padding:20px; border:1px solid #eee;">
+                    <span class="ad-label">Anzeige</span>
+                    <img src="Banner2.jpg" alt="Werbebanner" style="width:100%; height:auto; margin-bottom:15px; border:1px solid #ddd;">
+                    <button class="btn-focus" onclick="showQuestion(3)">Weiter</button>
+                </div>
+            </div>
+
+            <p>Dati gestand mit Blick auf den Raub: „Das ist ein Sicherheitsversagen.“ Sie betonte: „Sofortmaßnahmen sind erforderlich.“</p>
+
+            <p>Bei dem Einbruch am 19. Oktober hatten die Diebe Kronjuwelen im Materialwert von etwa 88 Millionen Euro und unschätzbarem historischen Wert gestohlen. Die Täter waren am helllichten Tag mit Hilfe eines Lastenaufzugs durch ein Fenster in das weltberühmte Museum eingedrungen. Sie entkamen mit ihrer Beute auf demselben Weg und flüchteten mit Motorrollern.</p>
+
+            <p>Die Kulturministerin wiederholte, dass die bestehenden Sicherheitsmaßnahmen bei dem Coup vor knapp zwei Wochen gegriffen hätten. Der Alarm habe funktioniert und das Personal sich ans Protokoll gehalten. Ein von Dati in Auftrag gegebener Bericht habe aber eine seit langem bestehende, chronische Unterschätzung des Einbruchsrisikos festgestellt. Zudem gebe es zu wenig Personal, um Einbrüche zu bekämpfen. Die Sicherheit des Museums soll nun auch organisatorisch anders aufgestellt werden.</p>
+        </main>
+
+        <aside>
+            <div class="sticky-ad">
+                <span class="ad-label">Anzeige</span>
+                <img src="Banner1.jpg" alt="Werbebanner" class="banner-img">
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            q: "In welcher berühmten Galerie des Louvre wurden die Schmuckstücke gestohlen?",
+            a: ["Salle des Caryatides", "Galerie d’Apollon", "Denon-Flügel", "Richelieu-Passage"],
+            correct: 1,
+            feedbackR: "Richtig!", feedbackF: "Nicht ganz – korrekt ist die Galerie d’Apollon.",
+            desc: "Die Galerie d‘Apollon zählt zu den prächtigsten Räumen des Louvre. Sie wurde im 17 Jahrhundert unter Ludwig XIV gestaltet und beherbergt die französischen Kronjuwelen. Der Raub traf damit nicht nur materiell, sondern auch historisch einen besonders sensiblen Bereich des Museums."
+        },
+        {
+            q: "Welcher Kunstraub gilt als einer der berühmtesten in der Geschichte des Louvre?",
+            a: ["Der Diebstahl der Venus von Milo", "Der Verlust der Nofretete-Büste", "Der Raub des Schächters von Goya", "Der Diebstahl der Mona Lisa"],
+            correct: 3,
+            feedbackR: "Volltreffer.", feedbackF: "Gemeint war der Diebstahl der Mona Lisa.",
+            desc: "Der spektakuläre Raub der Mona Lisa Im Jahr 1911 durch den Dieb Vincenzo Peruggia machte das Gemälde weltweit berühmt. Peruggia, wurde am 12. Dezember 1913 in Florenz gefasst, als er das Gemälde verkaufen wollte. Das berühmte Kunstwerk kehrte Anfang Januar 1914 in den Louvre zurück."
+        },
+        {
+            q: "Welches Sicherheitsmerkmal gilt heute als Standard in großen Museen wie dem Louvre?",
+            a: ["Unsichtbare Laserschranken", "Rund-um-die-Uhr-Videoüberwachung", "Nächtliche Wachhunde", "Elektrische Zäune um einzelne Kunstwerke"],
+            correct: 1,
+            feedbackR: "Korrekte Wahl.", feedbackF: "Leider nein – Standard ist Rund-um-die-Uhr-Videoüberwachung.",
+            desc: "Moderne Museen setzen auf komplexe Sicherheitskonzepte: Videoüberwachung Bewegungssensoren, Zugangskontrollen und speziell gesicherte Vitrinen. Trotz dieser Technik zeigt der Juwelenraub, dass organisierte Täter gezielt Schwachstellen ausnutzen können."
+        },
+        {
+            q: "Welche literarische Figur gilt als berühmtester „Gentleman-Dieb“ Frankreichs und inspirierte zahlreiche moderne Heist-Geschichten?",
+            a: ["Sherlock Holmes", "Arsène Lupin", "Edmond Dantès", "Jean Valjean"],
+            correct: 1,
+            feedbackR: "Genau!", feedbackF: "Nicht richtig - gemeint war Arsène Lupin.",
+            desc: "Arsène Lupin wurde 1905 vom französischen Autor Maurice Leblanc geschaffen. Die Figur verbindet Intelligenz und Charme und gilt als früher Archetyp des „Mastermind“-Diebs. Lupin beeinflusste zahlreiche spätere Figuren der Popkultur – von eleganten Kunstdieben bis hin zu modernen Serienformaten."
+        }
+    ];
+
+    let currentQ = 0;
+    function startQuiz() {
+        document.getElementById('quiz-teaser').classList.add('hidden');
+        document.getElementById('quiz-container').classList.remove('hidden');
+        showQuestion(0);
+    }
+    function showQuestion(index) {
+        currentQ = index;
+        document.getElementById('inline-ad').classList.add('hidden');
+        document.getElementById('quiz-container').classList.remove('hidden');
+        document.getElementById('feedback').style.display = 'none';
+        const data = quizData[index];
+        document.getElementById('progress').innerText = `Frage ${index + 1} von 4`;
+        document.getElementById('question').innerText = data.q;
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        data.a.forEach((opt, i) => {
+            const div = document.createElement('div');
+            div.className = 'option'; div.innerText = opt;
+            div.onclick = () => checkAnswer(i);
+            optionsDiv.appendChild(div);
+        });
+    }
+    function checkAnswer(selected) {
+        const data = quizData[currentQ];
+        const options = document.getElementsByClassName('option');
+        for(let opt of options) opt.onclick = null;
+        if(selected === data.correct) {
+            options[selected].classList.add('correct');
+            document.getElementById('feedback-title').innerText = data.feedbackR;
+            document.getElementById('feedback-title').style.color = "#28a745";
+        } else {
+            options[selected].classList.add('wrong');
+            options[data.correct].classList.add('correct');
+            document.getElementById('feedback-title').innerText = data.feedbackF;
+            document.getElementById('feedback-title').style.color = "#d50000";
+        }
+        document.getElementById('explanation').innerText = data.desc;
+        document.getElementById('feedback').style.display = 'block';
+        if (currentQ === 3) { document.getElementById('next-btn').style.display = 'none'; }
+        else { document.getElementById('next-btn').style.display = 'inline-block'; }
+    }
+    function nextStep() {
+        if(currentQ === 2) {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('inline-ad').classList.remove('hidden');
+        } else {
+            showQuestion(currentQ + 1);
+        }
+    }
+</script>
+</body>
+</html>
